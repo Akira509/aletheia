@@ -1,0 +1,238 @@
+/* --------------------
+   Global styles
+-------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e5e7eb;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --------------------
+   Layout
+-------------------- */
+.chat-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+/* Header with clear button */
+.chat-header {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.chat-header h2 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.clear-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  color: #fca5a5;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Chat box */
+.chat-container {
+  width: 100%;
+  max-width: 880px;
+  height: 70vh;
+  padding: 24px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* --------------------
+   Messages
+-------------------- */
+.message {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+}
+
+/* Assistant bubble */
+.message.assistant {
+  align-self: flex-start;
+  background: rgba(99, 102, 241, 0.15);
+  color: #e0e7ff;
+  border-top-left-radius: 4px;
+}
+
+/* User bubble */
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: white;
+  border-top-right-radius: 4px;
+}
+
+/* Thinking state */
+.message.thinking {
+  font-style: italic;
+  opacity: 0.7;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 0.4; }
+}
+
+/* --------------------
+   Input area
+-------------------- */
+.input-bar {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Textarea */
+.input-bar textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+
+  color: #f8fafc;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-height: 120px;
+}
+
+/* Placeholder */
+.input-bar textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Send button */
+.send-btn {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  border: none;
+  border-radius: 14px;
+
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  cursor: pointer;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --------------------
+   Scrollbar styling
+-------------------- */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --------------------
+   Responsive
+-------------------- */
+@media (max-width: 768px) {
+  .chat-wrapper {
+    padding: 10px;
+  }
+
+  .chat-container {
+    height: 80vh;
+    padding: 16px;
+  }
+
+  .message {
+    font-size: 0.9rem;
+  }
+}
